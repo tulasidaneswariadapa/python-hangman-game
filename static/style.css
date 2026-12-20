@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.game-box {
+    background: #f8f7ff;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.hangman {
+    margin: 10px auto;
+}
+
+.drawing {
+    stroke: #333;
+    stroke-width: 4;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.game-box h2 {
+    color: #764ba2;
+    font-size: 30px;
+    letter-spacing: 8px;
+    margin: 15px 0;
+}
+
+.attempts {
+    color: #e63946;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.guessed {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.key {
+    width: 100%;
+    padding: 12px 5px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.key:hover:not(:disabled) {
+    background: #764ba2;
+    transform: scale(1.05);
+}
+
+.key:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.success {
+    color: green !important;
+    letter-spacing: normal !important;
+}
+
+.error {
+    color: red !important;
+    letter-spacing: normal !important;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 12px;
+    }
+
+    .keyboard {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}

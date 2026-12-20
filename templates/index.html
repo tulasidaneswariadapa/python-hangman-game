@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman Game</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎮 Hangman Game</h1>
+    <p class="subtitle">Guess the hidden word!</p>
+
+    <div class="game-box">
+
+        <div class="hangman">
+
+            <svg width="180" height="190" viewBox="0 0 180 190">
+
+                <line x1="20" y1="175" x2="150" y2="175" class="drawing"/>
+                <line x1="50" y1="175" x2="50" y2="15" class="drawing"/>
+                <line x1="50" y1="15" x2="125" y2="15" class="drawing"/>
+                <line x1="125" y1="15" x2="125" y2="40" class="drawing"/>
+
+                {% if wrong >= 1 %}
+                <circle cx="125" cy="55" r="15" class="drawing"/>
+                {% endif %}
+
+                {% if wrong >= 2 %}
+                <line x1="125" y1="70" x2="125" y2="115" class="drawing"/>
+                {% endif %}
+
+                {% if wrong >= 3 %}
+                <line x1="125" y1="80" x2="105" y2="100" class="drawing"/>
+                {% endif %}
+
+                {% if wrong >= 4 %}
+                <line x1="125" y1="80" x2="145" y2="100" class="drawing"/>
+                {% endif %}
+
+                {% if wrong >= 5 %}
+                <line x1="125" y1="115" x2="105" y2="145" class="drawing"/>
+                {% endif %}
+
+                {% if wrong >= 6 %}
+                <line x1="125" y1="115" x2="145" y2="145" class="drawing"/>
+                {% endif %}
+
+            </svg>
+
+        </div>
+
+        <h2>{{ display_word }}</h2>
+
+        <p class="attempts">
+            Wrong Attempts: {{ wrong }} / 6
+        </p>
+
+        <p class="guessed">
+            Guessed Letters: {{ guessed | join(', ') }}
+        </p>
+
+        {% if won %}
+
+            <h2 class="success">🎉 You Won!</h2>
+            <p>Congratulations! You guessed the word.</p>
+
+            <a href="/restart" class="button">Play Again</a>
+
+        {% elif lost %}
+
+            <h2 class="error">Game Over!</h2>
+            <p>Correct Word: {{ answer }}</p>
+
+            <a href="/restart" class="button">Try Again</a>
+
+        {% else %}
+
+            <h3>Choose a Letter</h3>
+
+            <div class="keyboard">
+
+                {% for letter in "abcdefghijklmnopqrstuvwxyz" %}
+
+                    <form action="/guess" method="POST">
+
+                        <button
+                            type="submit"
+                            name="letter"
+                            value="{{ letter }}"
+                            class="key"
+                            {% if letter in guessed %}disabled{% endif %}
+                        >
+                            {{ letter | upper }}
+                        </button>
+
+                    </form>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

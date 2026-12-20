@@ -1,12 +1,12 @@
 import random
 
-# List of predefined words
+
 words = ["python", "java", "apple", "school", "computer"]
 
-# Select a random word
+
 word = random.choice(words)
 
-# Initialize variables
+
 guessed_letters = []
 incorrect_guesses = 0
 max_attempts = 6
@@ -14,7 +14,7 @@ max_attempts = 6
 print("Welcome to Hangman Game!")
 print("Guess the word one letter at a time.")
 
-# Game loop
+
 while incorrect_guesses < max_attempts:
 
     display_word = ""
